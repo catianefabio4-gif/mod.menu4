@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Ultimate Pro Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#ff003c;
+    --bg:#0f0f0f;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:white;
+}
+
+header{
+    padding:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    background:linear-gradient(90deg,#ff003c,#990000);
+}
+
+.container{
+    padding:15px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+h2{
+    margin-bottom:10px;
+    color:var(--primary);
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border-radius:8px;
+    border:none;
+    background:#1a1a1a;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:var(--primary);
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    box-shadow:0 0 20px var(--primary);
+}
+
+.result{
+    margin-top:10px;
+    line-height:1.6;
+}
+
+.progress{
+    height:10px;
+    background:#222;
+    border-radius:10px;
+    margin-top:5px;
+}
+
+.bar{
+    height:100%;
+    background:var(--primary);
+    width:0%;
+    border-radius:10px;
+    transition:0.5s;
+}
+</style>
+</head>
+<body>
+
+<header>🔥 FF ULTIMATE PRO HUB 🔥</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Gerador Supremo</h2>
+
+<select id="style">
+<option value="capa">Só Capa</option>
+<option value="rush">Rush Insano</option>
+<option value="control">Controlado</option>
+</select>
+
+<select id="fps">
+<option value="60">60 FPS</option>
+<option value="90">90 FPS</option>
+</select>
+
+<select id="device">
+<option value="fraco">Celular Fraco</option>
+<option value="medio">Celular Médio</option>
+<option value="forte">Celular Forte</option>
+</select>
+
+<input type="number" id="screen" placeholder="Tamanho da Tela (ex: 6.5)">
+
+<button onclick="generate()">GERAR CONFIGURAÇÃO</button>
+
+<div class="result" id="output"></div>
+</div>
+
+<div class="card">
+<h2>Avaliação da Configuração</h2>
+Performance
+<div class="progress"><div class="bar" id="perf"></div></div>
+Headshot Focus
+<div class="progress"><div class="bar" id="hs"></div></div>
+Estabilidade
+<div class="progress"><div class="bar" id="stab"></div></div>
+</div>
+
+<div class="card">
+<h2>Checklist de Otimização</h2>
+<p>☑ Gráficos no suave</p>
+<p>☑ Alta taxa de FPS ativada</p>
+<p>☑ Limpar cache</p>
+<p>☑ Fechar apps em segundo plano</p>
+<p>☑ Atualizar sistema</p>
+</div>
+
+<div class="card">
+<h2>Simulador de Treino</h2>
+<p>Clique para treinar tempo de reação</p>
+<button onclick="reaction()">INICIAR TREINO</button>
+<p id="reactionResult"></p>
+</div>
+
+</div>
+
+<script>
+function random(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function generate(){
+
+    let style = document.getElementById("style").value;
+    let device = document.getElementById("device").value;
+    let screen = document.getElementById("screen").value || 6.5;
+
+    let base = device === "forte" ? 20 : device === "medio" ? 10 : 0;
+
+    let geral = random(150+base,200);
+    let red = random(140+base,190);
+    let doisx = random(130+base,180);
+    let quatrox = random(120+base,170);
+    let awm = random(80,120);
+    let dpi = random(600,900);
+
+    document.getElementById("output").innerHTML = `
+    🔥 Geral: ${geral}<br>
+    🔥 Red Dot: ${red}<br>
+    🔥 2x: ${doisx}<br>
+    🔥 4x: ${quatrox}<br>
+    🔥 AWM: ${awm}<br>
+    🔥 DPI: ${dpi}<br>
+    🎯 Botão: ${random(60,75)}%
+    `;
+
+    document.getElementById("perf").style.width = random(70,100)+"%";
+    document.getElementById("hs").style.width = random(75,100)+"%";
+    document.getElementById("stab").style.width = random(60,95)+"%";
+}
+
+function reaction(){
+    let start = Date.now();
+    setTimeout(()=>{
+        alert("CLIQUE AGORA!");
+        document.body.onclick = function(){
+            let tempo = Date.now() - start;
+            document.getElementById("reactionResult").innerText =
+            "Seu tempo de reação: "+tempo+" ms";
+            document.body.onclick = null;
+        }
+    }, random(2000,5000));
+}
+</script>
+
+</body>
+</html>
